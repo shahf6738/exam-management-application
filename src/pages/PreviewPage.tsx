@@ -13,6 +13,7 @@ function showApiError(error: unknown) {
 
 export default function PreviewPage() {
   const { id = "" } = useParams();
+  const editing = Boolean(id);
   const navigate = useNavigate();
   const [mode, setMode] = useState<"now" | "schedule">("now");
   const [duration, setDuration] = useState("custom");
@@ -44,7 +45,7 @@ export default function PreviewPage() {
 
     try {
       console.log("publishedTest", publishedTest);
-      if (publishedTest.created_by != null) {
+      if (editing) {
         savedTest = await api.updateTest(id, {
           ...publishedTest,
           questions: questionIds,
