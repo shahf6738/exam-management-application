@@ -5,7 +5,7 @@ import { AppShell } from "../components/AppShell";
 import TestSummary from "../components/TestSummary";
 import { api } from "../api";
 import { readLocalTests, upsertLocalTest, writeLocalTests } from "../store";
-import type { Question } from "../types";
+import type { Question, TestItem } from "../types";
 
 function showApiError(error: unknown) {
   alert(error instanceof Error ? error.message : "Request failed");
@@ -25,8 +25,10 @@ export default function PreviewPage() {
 
   async function publish() {
     setPublishing(true);
-    const publishedTest = { ...testItem, status: "live" };
-
+    const publishedTest: TestItem = {
+      ...testItem,
+      status: "live",
+    };
     const questionObjects = Array.isArray(publishedTest.questions)
       ? publishedTest.questions.filter(
           (item): item is Question => typeof item !== "string",
