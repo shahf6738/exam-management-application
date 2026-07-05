@@ -4,7 +4,12 @@ import { Check, ChevronRight } from "lucide-react";
 import { AppShell } from "../components/AppShell";
 import TestSummary from "../components/TestSummary";
 import { api } from "../api";
-import { readLocalTests, upsertLocalTest, writeLocalTests } from "../store";
+import {
+  readLocalTests,
+  upsertLocalTest,
+  writeLocalTests,
+  getEditingMode,
+} from "../store";
 import type { Question, TestItem } from "../types";
 
 function showApiError(error: unknown) {
@@ -13,7 +18,7 @@ function showApiError(error: unknown) {
 
 export default function PreviewPage() {
   const { id = "" } = useParams();
-  const editing = Boolean(id);
+  const isEditing = getEditingMode();
   const navigate = useNavigate();
   const [mode, setMode] = useState<"now" | "schedule">("now");
   const [duration, setDuration] = useState("custom");
@@ -46,8 +51,7 @@ export default function PreviewPage() {
     let testId = id;
 
     try {
-      console.log("publishedTest", publishedTest);
-      if (editing) {
+      if (isEditing) {
         savedTest = await api.updateTest(id, {
           ...publishedTest,
           questions: questionIds,

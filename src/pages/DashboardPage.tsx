@@ -12,7 +12,7 @@ import {
 import { api } from "../api";
 import { AppShell } from "../components/AppShell";
 import { Status } from "../components/Status";
-import { readLocalTests, writeLocalTests } from "../store";
+import { readLocalTests, writeLocalTests, setEditingMode } from "../store";
 import type { TestItem } from "../types";
 
 export default function DashboardPage() {
@@ -56,7 +56,13 @@ export default function DashboardPage() {
             <h1>All tests</h1>
             <p>Create, manage and publish assessments.</p>
           </div>
-          <button className="primary" onClick={() => navigate("/tests/new")}>
+          <button
+            className="primary"
+            onClick={() => {
+              setEditingMode(false);
+              navigate("/tests/new");
+            }}
+          >
             <Plus />
             Create New Test
           </button>
@@ -138,7 +144,10 @@ export default function DashboardPage() {
                           </button>
                           <button
                             aria-label="Edit"
-                            onClick={() => navigate(`/tests/${test.id}/edit`)}
+                            onClick={() => {
+                              setEditingMode(true);
+                              navigate(`/tests/${test.id}/edit`);
+                            }}
                           >
                             <Edit3 />
                           </button>

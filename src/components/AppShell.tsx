@@ -23,9 +23,13 @@ const cx = (...items: Array<string | false | undefined>) =>
 export function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <div className="brand">
-      <span>
-        <img src={logo} alt="Preproute logo" />
-      </span>
+      {!compact ? (
+        <span>
+          <img src={logo} alt="Preproute logo" />
+        </span>
+      ) : (
+        <span className="brand-mark">P</span>
+      )}
     </div>
   );
 }
